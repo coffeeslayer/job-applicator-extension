@@ -1,0 +1,21 @@
+# Private personal data & secrets (never commit)
+.env
+personal.md
+experience-bank.md
+resume.md
+Resume.pdf
+*.pdf
+
+# Runtime job queues, tailored resumes & logs
+job-queue.json
+job-queue.txt
+tailored-resumes/
+logs/
+
+# .NET build outputs
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
