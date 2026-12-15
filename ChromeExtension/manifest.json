@@ -2,7 +2,12 @@
   "manifest_version": 3,
   "name": "Job Applicator Autofill",
   "version": "1.0.0",
-  "description": "Personal job application autofill assistant for iCIMS (including nested iframes), Greenhouse, Ashby, Lever, Workday, Dropbox, and general ATS forms — backed by personal.md.",
+  "description": "Autofill job applications on Greenhouse, Ashby, Lever, Workday, iCIMS & 20+ ATS sites from your local profile.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": [
     "storage",
     "activeTab",
@@ -10,11 +15,44 @@
     "scripting"
   ],
   "host_permissions": [
-    "<all_urls>"
+    "*://*.greenhouse.io/*",
+    "*://*.ashbyhq.com/*",
+    "*://*.lever.co/*",
+    "*://*.myworkdayjobs.com/*",
+    "*://*.workday.com/*",
+    "*://*.icims.com/*",
+    "*://*.smartrecruiters.com/*",
+    "*://*.workable.com/*",
+    "*://*.rippling.com/*",
+    "*://*.bamboohr.com/*",
+    "*://*.jobvite.com/*",
+    "*://*.breezy.hr/*",
+    "*://*.recruitee.com/*",
+    "*://*.applytojob.com/*",
+    "*://*.jazzhr.com/*",
+    "*://*.pinpointhq.com/*",
+    "*://*.paylocity.com/*",
+    "*://*.paycomonline.net/*",
+    "*://*.ultipro.com/*",
+    "*://*.ukg.net/*",
+    "*://*.dayforcehcm.com/*",
+    "*://*.successfactors.com/*",
+    "*://*.taleo.net/*",
+    "*://*.avature.net/*",
+    "*://*.brassring.com/*",
+    "*://*.workatastartup.com/*",
+    "*://*.builtin.com/*",
+    "*://*.dropbox.jobs/*",
+    "http://127.0.0.1/*"
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Job Applicator Autofill (Alt+Shift+F)"
+    "default_title": "Job Applicator Autofill (Alt+Shift+F)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
   },
   "background": {
     "service_worker": "background.js"
@@ -36,7 +74,34 @@
   "content_scripts": [
     {
       "matches": [
-        "<all_urls>"
+        "*://*.greenhouse.io/*",
+        "*://*.ashbyhq.com/*",
+        "*://*.lever.co/*",
+        "*://*.myworkdayjobs.com/*",
+        "*://*.workday.com/*",
+        "*://*.icims.com/*",
+        "*://*.smartrecruiters.com/*",
+        "*://*.workable.com/*",
+        "*://*.rippling.com/*",
+        "*://*.bamboohr.com/*",
+        "*://*.jobvite.com/*",
+        "*://*.breezy.hr/*",
+        "*://*.recruitee.com/*",
+        "*://*.applytojob.com/*",
+        "*://*.jazzhr.com/*",
+        "*://*.pinpointhq.com/*",
+        "*://*.paylocity.com/*",
+        "*://*.paycomonline.net/*",
+        "*://*.ultipro.com/*",
+        "*://*.ukg.net/*",
+        "*://*.dayforcehcm.com/*",
+        "*://*.successfactors.com/*",
+        "*://*.taleo.net/*",
+        "*://*.avature.net/*",
+        "*://*.brassring.com/*",
+        "*://*.workatastartup.com/*",
+        "*://*.builtin.com/*",
+        "*://*.dropbox.jobs/*"
       ],
       "js": [
         "matcher.js",
@@ -55,7 +120,8 @@
         "default-profile.json"
       ],
       "matches": [
-        "<all_urls>"
+        "https://*/*",
+        "http://*/*"
       ]
     }
   ]

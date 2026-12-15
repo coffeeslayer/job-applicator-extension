@@ -329,7 +329,46 @@ h1 {
 
 .profile-actions {
   display: flex;
+  flex-wrap: wrap;
   gap: 6px;
+}
+
+.bridge-summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.bridge-summary::-webkit-details-marker {
+  display: none;
+}
+
+.profile-editor {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.editor-grid input {
+  width: 100%;
+  min-width: 0;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font-size: 11.5px;
+}
+
+.editor-grid input.span-2 {
+  grid-column: span 2;
 }
 
 .hint {

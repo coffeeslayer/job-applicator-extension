@@ -277,8 +277,31 @@ async function tailorAndUploadResumeInTab(tabId, options = {}) {
   }
 }
 
+async function ensureContentScriptsInjected(tabId) {
+  try {
+    const check = await chrome.scripting.executeScript({
+      target: { tabId, allFrames: false },
+      func: () => typeof window.__jaRunFill === "function"
+    });
+    if (check && check[0]?.result === true) return;
+
+    // On custom company career sites outside static content_scripts.matches, inject on demand using activeTab
+    await chrome.scripting.insertCSS({
+      target: { tabId, allFrames: true },
+      files: ["hud.css"]
+    }).catch(() => {});
+    await chrome.scripting.executeScript({
+      target: { tabId, allFrames: true },
+      files: ["matcher.js", "content.js"]
+    });
+  } catch {
+    // Let the caller handle access errors (e.g. chrome:// tabs)
+  }
+}
+
 async function fillAllFramesInTab(tabId, options = {}) {
   const fillWorkHistory = Boolean(options.fillWorkHistory);
+  await ensureContentScriptsInjected(tabId);
 
   // Execute in every frame (allFrames: true) inside the extension's isolated world where content.js registered window.__jaRunFill
   let executions = [];

@@ -6,10 +6,11 @@ resume.md
 Resume.pdf
 *.pdf
 
-# Runtime job queues, tailored resumes & logs
+# Runtime job queues, tailored resumes, build zips & logs
 job-queue.json
 job-queue.txt
 tailored-resumes/
+dist/
 logs/
 
 # .NET build outputs

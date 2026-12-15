@@ -29,10 +29,28 @@ const el = {
   optAutoLearn: document.getElementById("opt-auto-learn"),
   optFixAddress: document.getElementById("opt-fix-address"),
   optShowHud: document.getElementById("opt-show-hud"),
-  optPassword: document.getElementById("opt-password"),
-  btnSavePw: document.getElementById("btn-save-pw"),
-  btnClearPw: document.getElementById("btn-clear-pw"),
-  pwStatus: document.getElementById("pw-status"),
+  btnToggleEditor: document.getElementById("btn-toggle-editor"),
+  profileEditor: document.getElementById("profile-editor"),
+  btnSaveEditor: document.getElementById("btn-save-editor"),
+  btnExportMd: document.getElementById("btn-export-md"),
+  peFirstName: document.getElementById("pe-first-name"),
+  peLastName: document.getElementById("pe-last-name"),
+  peEmail: document.getElementById("pe-email"),
+  pePhone: document.getElementById("pe-phone"),
+  peSalary: document.getElementById("pe-salary"),
+  peStreet: document.getElementById("pe-street"),
+  peCity: document.getElementById("pe-city"),
+  peState: document.getElementById("pe-state"),
+  peZip: document.getElementById("pe-zip"),
+  peCountry: document.getElementById("pe-country"),
+  peLinkedin: document.getElementById("pe-linkedin"),
+  peGithub: document.getElementById("pe-github"),
+  peWebsite: document.getElementById("pe-website"),
+  peEmployer: document.getElementById("pe-employer"),
+  peTitle: document.getElementById("pe-title"),
+  peStack: document.getElementById("pe-stack"),
+  peSchool: document.getElementById("pe-school"),
+  peDegree: document.getElementById("pe-degree"),
   fileImportMd: document.getElementById("file-import-md"),
   btnResetProfile: document.getElementById("btn-reset-profile"),
   btnClearLearned: document.getElementById("btn-clear-learned"),
@@ -72,7 +90,6 @@ async function loadSettings() {
     "autoLearnAnswers",
     "fixParsedAddress",
     "showHud",
-    "accountPassword",
     "queuePlatformFilter",
     "queueListedSalaryOnly"
   ]);
@@ -83,12 +100,39 @@ async function loadSettings() {
   el.optShowHud.checked = stored.showHud !== false;
   el.queuePlatform.value = stored.queuePlatformFilter || "all";
   el.optQueueListedOnly.checked = Boolean(stored.queueListedSalaryOnly);
-  if (stored.accountPassword) {
-    el.optPassword.placeholder = "Password saved locally (enter new to replace)";
-    el.pwStatus.textContent = "Local password is set.";
-  } else {
-    el.pwStatus.textContent = "";
+}
+
+async function getCurrentProfileObject() {
+  const stored = await chrome.storage.local.get(["customProfile"]);
+  if (stored.customProfile && stored.customProfile.entries) {
+    return stored.customProfile;
   }
+  const url = chrome.runtime.getURL("default-profile.json");
+  const resp = await fetch(url);
+  return await resp.json();
+}
+
+async function populateProfileEditor() {
+  const obj = await getCurrentProfileObject();
+  const idx = window.JobApplicatorMatcher.buildProfileIndex(obj);
+  el.peFirstName.value = idx.firstName || "";
+  el.peLastName.value = idx.lastName || "";
+  el.peEmail.value = idx.email || "";
+  el.pePhone.value = idx.phone || "";
+  el.peSalary.value = idx.salary || "";
+  el.peStreet.value = idx.street || "";
+  el.peCity.value = idx.city || "";
+  el.peState.value = idx.state || "";
+  el.peZip.value = idx.zip || "";
+  el.peCountry.value = idx.country || "United States";
+  el.peLinkedin.value = idx.linkedIn || "";
+  el.peGithub.value = idx.github || "";
+  el.peWebsite.value = idx.website || "";
+  el.peEmployer.value = idx.currentEmployer || "";
+  el.peTitle.value = idx.currentJobTitle || "";
+  el.peStack.value = idx.primaryStack || "";
+  el.peSchool.value = idx.school || "";
+  el.peDegree.value = idx.degree || "";
 }
 
 async function refreshJobQueue() {
@@ -393,23 +437,79 @@ el.optShowHud.addEventListener("change", async () => {
   }
 });
 
-el.btnSavePw.addEventListener("click", async () => {
-  const val = el.optPassword.value;
-  if (!val) {
-    el.pwStatus.textContent = "Enter a password first (or click Clear).";
-    return;
+el.btnToggleEditor.addEventListener("click", async () => {
+  const opening = el.profileEditor.classList.contains("hidden");
+  el.profileEditor.classList.toggle("hidden");
+  el.btnToggleEditor.textContent = opening ? "Hide Editor" : "✏️ Edit Profile";
+  if (opening) {
+    await populateProfileEditor();
   }
-  await chrome.storage.local.set({ accountPassword: val });
-  el.optPassword.value = "";
-  el.optPassword.placeholder = "Password saved locally (enter new to replace)";
-  el.pwStatus.textContent = "Saved locally in Chrome storage.";
 });
 
-el.btnClearPw.addEventListener("click", async () => {
-  await chrome.storage.local.remove("accountPassword");
-  el.optPassword.value = "";
-  el.optPassword.placeholder = "Optional — fills login/create-account password";
-  el.pwStatus.textContent = "Local password cleared.";
+el.btnSaveEditor.addEventListener("click", async () => {
+  const base = await getCurrentProfileObject();
+  const entries = { ...(base.entries || {}) };
+  const setIfVal = (key, val) => {
+    const v = (val || "").trim();
+    if (v) entries[key] = v;
+  };
+  const fn = el.peFirstName.value.trim();
+  const ln = el.peLastName.value.trim();
+  const full = `${fn} ${ln}`.trim();
+  setIfVal("Legal first name", fn);
+  setIfVal("Preferred name", fn);
+  setIfVal("Preferred First Name", fn);
+  setIfVal("Legal last name", ln);
+  setIfVal("Legal name", full);
+  setIfVal("Full legal name", full);
+  setIfVal("Email", el.peEmail.value);
+  setIfVal("Phone", el.pePhone.value);
+  setIfVal("Salary expectations", el.peSalary.value);
+  setIfVal("Address Line 1", el.peStreet.value);
+  setIfVal("Street address", el.peStreet.value);
+  setIfVal("City", el.peCity.value);
+  setIfVal("State", el.peState.value);
+  setIfVal("Postal Code", el.peZip.value);
+  setIfVal("Country", el.peCountry.value);
+  const res = [el.peCity.value.trim(), el.peState.value.trim(), el.peZip.value.trim()].filter(Boolean).join(", ");
+  setIfVal("Residence", res);
+  setIfVal("Address", [el.peStreet.value.trim(), res].filter(Boolean).join(", "));
+  setIfVal("LinkedIn profile URL", el.peLinkedin.value);
+  setIfVal("GitHub profile URL", el.peGithub.value);
+  setIfVal("Open source links", el.peGithub.value);
+  setIfVal("Website", el.peWebsite.value);
+  setIfVal("Current or most recent employer", el.peEmployer.value);
+  setIfVal("Current employer", el.peEmployer.value);
+  setIfVal("Current or most recent job title", el.peTitle.value);
+  setIfVal("Current job title", el.peTitle.value);
+  setIfVal("What is your primary programming language and/or framework?", el.peStack.value);
+  setIfVal("School", el.peSchool.value);
+  setIfVal("Degree", el.peDegree.value);
+
+  await chrome.storage.local.set({
+    customProfile: { entries, workHistory: base.workHistory || [] },
+    customProfileImportedAt: new Date().toISOString()
+  });
+  el.profileStatus.textContent = "Profile saved locally in Chrome.";
+  await refreshProfileSummary();
+});
+
+el.btnExportMd.addEventListener("click", async () => {
+  const base = await getCurrentProfileObject();
+  const stored = await chrome.storage.local.get(["learnedAnswers"]);
+  const merged = { ...(base.entries || {}), ...(stored.learnedAnswers || {}) };
+  const lines = ["# Personal application answers", ""];
+  for (const [k, v] of Object.entries(merged)) {
+    lines.push(`- ${k}: ${v}`);
+  }
+  const blob = new Blob([lines.join("\n") + "\n"], { type: "text/markdown;charset=utf-8" });
+  const dlUrl = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = dlUrl;
+  a.download = "personal.md";
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(dlUrl), 1000);
+  el.profileStatus.textContent = `Exported ${Object.keys(merged).length} entries to personal.md.`;
 });
 
 el.fileImportMd.addEventListener("change", async (evt) => {

@@ -1396,7 +1396,7 @@
   }
 
   async function loadActiveProfile() {
-    const stored = await chrome.storage.local.get(["customProfile", "accountPassword", "learnedAnswers"]);
+    const stored = await chrome.storage.local.get(["customProfile", "learnedAnswers"]);
     let baseProfile;
     if (stored.customProfile && stored.customProfile.entries) {
       baseProfile = stored.customProfile;
@@ -1424,9 +1424,9 @@
   }
 
   async function runFillWithStoredOptions(fillWorkHistory) {
-    const stored = await chrome.storage.local.get(["accountPassword", "fixParsedAddress"]);
+    const stored = await chrome.storage.local.get(["fixParsedAddress"]);
     return await fillCurrentFrame({
-      password: stored.accountPassword || "",
+      password: "",
       fixParsedAddress: stored.fixParsedAddress !== false,
       fillWorkHistory: Boolean(fillWorkHistory)
     });
@@ -1508,14 +1508,14 @@
     if (authAutoFillInFlight) return;
     if (!isKnownJobPortalFrame() || !detectAuthOrCreateAccountForm()) return;
 
-    const stored = await chrome.storage.local.get(["autoFillAuth", "accountPassword"]);
+    const stored = await chrome.storage.local.get(["autoFillAuth"]);
     if (stored.autoFillAuth === false) return;
 
     authAutoFillInFlight = true;
     try {
       const profileObj = await loadActiveProfile();
       const profile = M.buildProfileIndex(profileObj);
-      const password = stored.accountPassword || "";
+      const password = "";
       let filledCount = 0;
       let missingPassword = false;
 
