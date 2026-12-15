@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Job Applicator Autofill",
   "version": "1.0.0",
-  "description": "Autofill job applications on Greenhouse, Ashby, Lever, Workday, iCIMS & 20+ ATS sites from your local profile.",
+  "description": "Autofill job application forms across major ATS portals and career sites using your local profile.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

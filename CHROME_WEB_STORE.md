@@ -22,19 +22,19 @@ This creates `dist\job-applicator-autofill-v1.0.0.zip` containing **only** exten
 - **Category:** `Workflow & Planning` (or `Productivity`)
 - **Language:** `English (United States)`
 - **Summary (≤ 132 chars):**
-  `Autofill job applications on Greenhouse, Ashby, Lever, Workday, iCIMS & 20+ ATS sites from your local profile.`
+  `Autofill job application forms across major ATS portals and career sites using your local profile.`
 - **Detailed Description:**
-  > Save hours on repetitive job applications without leaving your regular Chrome browser.
+  > Save time on repetitive job applications without leaving your regular Chrome browser.
   >
-  > **Job Applicator Autofill** fills common application fields across Greenhouse, Ashby, Lever, Workday, iCIMS (including nested iframes), SmartRecruiters, Workable, Rippling, BambooHR, Jobvite, Breezy HR, Recruitee, JazzHR, Pinpoint, Paylocity, Paycom, UKG, Dayforce, SuccessFactors, Taleo, Avature, BrassRing, Work at a Startup, and Built In — plus any custom company career page on demand (`Alt+Shift+F`).
+  > **Job Applicator Autofill** populates common application fields across major Applicant Tracking Systems (ATS) and company career pages — including multi-frame forms, custom dropdowns, radio groups, and checkboxes — using your own locally stored profile. Press `Alt+Shift+F` or click the floating Fill Form bar on any supported application page.
   >
   > **Key Features**
-  > - **100% Local Profile & Privacy-First:** Edit your details right in the popup or import/export a `personal.md` file. Everything stays locally in `chrome.storage.local` with zero third-party servers or tracking.
-  > - **Smart ATS Controls:** Handles React-Select dropdowns, Workday listbox buttons & segmented current-date sign-offs (Form CC-305), Ashby segmented Yes/No toggles and custom radios/checkboxes, and nested iCIMS iframes.
-  > - **Workday Split Work-History Fixer:** Automatically merges resume-parsed split bullet cards back into the parent employer description and deletes the bogus duplicate card.
-  > - **Auto-Learning:** Remembers manual answers you type so future applications fill them automatically.
-  > - **Human-in-the-Loop Safety:** Never auto-clicks Submit/Next, never interacts with CAPTCHAs, and never stores portal passwords. You always review every field and submit yourself.
-  > - **Optional Local Companion Bridge:** Power users can optionally run the open-source local companion on `127.0.0.1:17420` for per-job AI resume PDF tailoring and ATS job scouting.
+  > - **100% Local & Private:** Edit your contact info, links, work authorization, education, and EEO preferences directly in the popup or import/export a plain-text `personal.md` file. All data stays locally in `chrome.storage.local` with no third-party servers or tracking.
+  > - **Smart Form Controls:** Handles modern single-page application comboboxes, segmented Yes/No toggles, visually styled radios and checkboxes, current-date sign-off fields, and nested application iframes.
+  > - **Work History Cleanup:** Automatically merges resume-parsed split work-experience cards back into the parent employer description and fills education and employment details from your profile.
+  > - **Auto-Learning:** Remembers manual answers you enter on custom questions so future applications fill them automatically.
+  > - **Human-in-the-Loop Safety:** Never clicks Submit or Next automatically, never interacts with CAPTCHAs, and never stores portal passwords. You always review every field before submitting.
+  > - **Optional Local Companion:** Power users can optionally run the open-source companion service on `127.0.0.1:17420` for local resume PDF tailoring and job queue management.
 
 ---
 
