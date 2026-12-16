@@ -2,6 +2,11 @@
 
 const el = {
   profileSummary: document.getElementById("profile-summary"),
+  setupBanner: document.getElementById("setup-banner"),
+  btnOpenWizard: document.getElementById("btn-open-wizard"),
+  btnOpenMdGuide: document.getElementById("btn-open-md-guide"),
+  btnProfileWizard: document.getElementById("btn-profile-wizard"),
+  btnViewLearned: document.getElementById("btn-view-learned"),
   btnFill: document.getElementById("btn-fill"),
   btnTailorResume: document.getElementById("btn-tailor-resume"),
   btnFillWork: document.getElementById("btn-fill-work"),
@@ -64,23 +69,38 @@ async function refreshProfileSummary() {
     : 0;
   const learnedSuffix = learnedCount > 0 ? ` + ${learnedCount} learned` : "";
 
-  if (stored.customProfile && stored.customProfile.entries) {
-    const count = Object.keys(stored.customProfile.entries).length;
-    const wh = (stored.customProfile.workHistory || []).length;
-    el.profileSummary.textContent = `Imported personal.md · ${count} answers${learnedSuffix}, ${wh} employers`;
-    return;
+  const openWizardTab = (tabParam = "") => {
+    const url = chrome.runtime.getURL(`welcome.html${tabParam ? `?tab=${tabParam}` : ""}`);
+    chrome.tabs.create({ url });
+  };
+  if (el.btnOpenWizard && !el.btnOpenWizard.dataset.bound) {
+    el.btnOpenWizard.dataset.bound = "1";
+    el.btnOpenWizard.addEventListener("click", () => openWizardTab());
+    el.btnOpenMdGuide?.addEventListener("click", () => openWizardTab("md"));
+    el.btnProfileWizard?.addEventListener("click", () => openWizardTab());
+    el.btnViewLearned?.addEventListener("click", () => openWizardTab("answers"));
   }
 
-  try {
-    const url = chrome.runtime.getURL("default-profile.json");
-    const resp = await fetch(url);
-    const data = await resp.json();
-    const count = Object.keys(data.entries || {}).length;
-    const wh = (data.workHistory || []).length;
-    el.profileSummary.textContent = `Bundled profile · ${count} answers${learnedSuffix}, ${wh} employers`;
-  } catch {
-    el.profileSummary.textContent = "Profile not found — import personal.md below";
+  let activeObj = null;
+  if (stored.customProfile && stored.customProfile.entries) {
+    activeObj = stored.customProfile;
+    const count = Object.keys(activeObj.entries).length;
+    const wh = (activeObj.workHistory || []).length;
+    el.profileSummary.textContent = `Local profile · ${count} answers${learnedSuffix}${wh ? `, ${wh} employers` : ""}`;
+  } else {
+    try {
+      const url = chrome.runtime.getURL("default-profile.json");
+      const resp = await fetch(url);
+      activeObj = await resp.json();
+      el.profileSummary.textContent = `Not configured yet — click Setup Wizard below`;
+    } catch {
+      el.profileSummary.textContent = "Profile not found — click Setup Wizard below";
+    }
   }
+
+  const idx = activeObj ? window.JobApplicatorMatcher.buildProfileIndex(activeObj) : null;
+  const needsSetup = !idx || !idx.firstName || !idx.email;
+  el.setupBanner?.classList.toggle("hidden", !needsSetup);
 }
 
 async function loadSettings() {

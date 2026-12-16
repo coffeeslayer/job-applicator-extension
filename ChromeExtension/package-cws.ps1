@@ -28,6 +28,9 @@ try {
         "popup.js",
         "popup.css",
         "hud.css",
+        "welcome.html",
+        "welcome.js",
+        "welcome.css",
         "default-profile.json"
     )
     foreach ($file in $runtimeFiles) {

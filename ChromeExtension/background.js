@@ -1039,18 +1039,18 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         recordRegisteredAccountOnBridge(sender.tab.url);
       }
       const text = msg.missingPassword
-        ? "Auth: set password in popup"
+        ? "Email filled ✓"
         : `Credentials filled (${msg.filledCount}) ✓`;
       const title = msg.missingPassword
-        ? "Open the Job Applicator Autofill popup and save your local Portal Password to auto-fill password fields."
+        ? "Auto-filled email/checkboxes. Use Chrome's built-in Password Manager for portal passwords."
         : "Auto-filled login / create-account fields on this portal.";
 
       setTopHudStatus(tabId, text, title);
 
-      chrome.action.setBadgeText({ tabId, text: msg.missingPassword ? "PW" : "✓" }).catch(() => {});
+      chrome.action.setBadgeText({ tabId, text: "✓" }).catch(() => {});
       chrome.action.setBadgeBackgroundColor({
         tabId,
-        color: msg.missingPassword ? "#d97706" : "#2563eb"
+        color: "#2563eb"
       }).catch(() => {});
       setTimeout(() => {
         chrome.action.setBadgeText({ tabId, text: "" }).catch(() => {});
@@ -1061,4 +1061,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
   }
 
   return false;
+});
+
+// Automatically launch the guided 3-step Setup Wizard on fresh install
+chrome.runtime.onInstalled.addListener((details) => {
+  if (details.reason === "install") {
+    chrome.tabs.create({ url: chrome.runtime.getURL("welcome.html") }).catch(() => {});
+  }
 });

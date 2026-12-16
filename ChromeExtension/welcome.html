@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Job Applicator Autofill — Setup Wizard &amp; Answer Bank</title>
+  <link rel="stylesheet" href="welcome.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="Job Applicator Autofill" width="38" height="38" class="logo" />
+        <div>
+          <h1>Job Applicator Autofill</h1>
+          <p class="tagline">1-minute local setup · 100% private in your browser · You always review &amp; submit</p>
+        </div>
+      </div>
+      <div class="top-tabs">
+        <button id="tab-wizard" class="tab-btn active">🚀 Setup Wizard</button>
+        <button id="tab-answers" class="tab-btn">🧠 Learned Answers (<span id="learned-badge">0</span>)</button>
+        <button id="tab-md" class="tab-btn">📄 personal.md Guide</button>
+      </div>
+    </header>
+
+    <!-- VIEW 1: 3-STEP SETUP WIZARD -->
+    <main id="view-wizard" class="card">
+      <div class="stepper">
+        <button class="step-pill active" data-step="1"><span class="num">1</span> Contact &amp; Links</button>
+        <div class="step-line"></div>
+        <button class="step-pill" data-step="2"><span class="num">2</span> Role, Education &amp; Work Auth</button>
+        <div class="step-line"></div>
+        <button class="step-pill" data-step="3"><span class="num">3</span> Ready to Autofill</button>
+      </div>
+
+      <!-- STEP 1 -->
+      <section id="step-1" class="step-panel">
+        <div class="step-header">
+          <div>
+            <h2>Step 1: Enter your contact info &amp; links</h2>
+            <p class="muted">Everything is saved strictly on your device in Chrome storage — never sent to any third-party server.</p>
+          </div>
+          <label class="btn btn-secondary file-btn" title="Already have a personal.md file? Import it to skip manual typing">
+            📂 Import personal.md
+            <input type="file" id="wiz-import-md" accept=".md,.txt" hidden />
+          </label>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="w-first">First Name <span class="req">*</span></label>
+            <input type="text" id="w-first" placeholder="e.g. Jordan" />
+          </div>
+          <div class="field">
+            <label for="w-last">Last Name <span class="req">*</span></label>
+            <input type="text" id="w-last" placeholder="e.g. Taylor" />
+          </div>
+          <div class="field">
+            <label for="w-email">Email Address <span class="req">*</span></label>
+            <input type="email" id="w-email" placeholder="you@example.com" />
+          </div>
+          <div class="field">
+            <label for="w-phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="w-phone" placeholder="5551234567" />
+          </div>
+          <div class="field span-2">
+            <label for="w-street">Street Address</label>
+            <input type="text" id="w-street" placeholder="123 Main Street" />
+          </div>
+          <div class="field">
+            <label for="w-city">City</label>
+            <input type="text" id="w-city" placeholder="Austin" />
+          </div>
+          <div class="field">
+            <label for="w-state">State / Province</label>
+            <input type="text" id="w-state" placeholder="Texas" />
+          </div>
+          <div class="field">
+            <label for="w-zip">Postal / ZIP Code</label>
+            <input type="text" id="w-zip" placeholder="78701" />
+          </div>
+          <div class="field">
+            <label for="w-country">Country</label>
+            <input type="text" id="w-country" placeholder="United States" value="United States" />
+          </div>
+          <div class="field span-2">
+            <label for="w-linkedin">LinkedIn Profile URL</label>
+            <input type="url" id="w-linkedin" placeholder="https://www.linkedin.com/in/your-handle/" />
+          </div>
+          <div class="field">
+            <label for="w-github">GitHub / Open Source URL</label>
+            <input type="url" id="w-github" placeholder="https://github.com/your-username" />
+          </div>
+          <div class="field">
+            <label for="w-website">Portfolio / Personal Website</label>
+            <input type="url" id="w-website" placeholder="https://your-site.com" />
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <span id="step1-msg" class="status-msg"></span>
+          <button id="btn-step1-next" class="btn btn-primary">Save &amp; Continue →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2 -->
+      <section id="step-2" class="step-panel hidden">
+        <div class="step-header">
+          <div>
+            <h2>Step 2: Role, Education &amp; Application Preferences</h2>
+            <p class="muted">Used to answer screening questions, dropdowns, and voluntary self-identification fields automatically.</p>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="w-employer">Current / Most Recent Employer</label>
+            <input type="text" id="w-employer" placeholder="e.g. Acme Software" />
+          </div>
+          <div class="field">
+            <label for="w-title">Current / Most Recent Job Title</label>
+            <input type="text" id="w-title" placeholder="e.g. Senior Software Engineer" />
+          </div>
+          <div class="field">
+            <label for="w-stack">Primary Languages / Frameworks</label>
+            <input type="text" id="w-stack" placeholder="e.g. TypeScript, .NET, React" />
+          </div>
+          <div class="field">
+            <label for="w-salary">Target Annual Salary</label>
+            <input type="text" id="w-salary" placeholder="e.g. $180,000" />
+          </div>
+          <div class="field">
+            <label for="w-school">University / School</label>
+            <input type="text" id="w-school" placeholder="e.g. State University" />
+          </div>
+          <div class="field">
+            <label for="w-degree">Highest Degree</label>
+            <select id="w-degree">
+              <option value="Bachelor's Degree">Bachelor's Degree</option>
+              <option value="Master's Degree">Master's Degree</option>
+              <option value="Doctorate / PhD">Doctorate / PhD</option>
+              <option value="Associate's Degree">Associate's Degree</option>
+              <option value="High School Diploma / GED">High School Diploma / GED</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="w-major">Field of Study / Major</label>
+            <input type="text" id="w-major" placeholder="e.g. Computer Science" />
+          </div>
+          <div class="field">
+            <label for="w-gradyear">Graduation Year</label>
+            <input type="text" id="w-gradyear" placeholder="e.g. 2016" />
+          </div>
+          <div class="field">
+            <label for="w-auth">Legally authorized to work in the US?</label>
+            <select id="w-auth">
+              <option value="Yes">Yes</option>
+              <option value="No">No</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="w-sponsor">Will you require visa sponsorship?</label>
+            <select id="w-sponsor">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="w-relocate">Open to relocating?</label>
+            <select id="w-relocate">
+              <option value="No">No</option>
+              <option value="Yes">Yes</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="w-eeo">Voluntary EEO (Gender, Race, Veteran, Disability)</label>
+            <select id="w-eeo">
+              <option value="I don't wish to answer">Always choose Decline / Prefer not to answer (Recommended)</option>
+              <option value="custom">Leave blank for me to pick manually</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="step-footer">
+          <button id="btn-step2-back" class="btn btn-ghost">← Back</button>
+          <button id="btn-step2-save" class="btn btn-primary">Save Profile &amp; Finish →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3 -->
+      <section id="step-3" class="step-panel hidden">
+        <div class="ready-hero">
+          <div class="ready-icon">✓</div>
+          <h2>You're all set, <span id="ready-name">there</span>!</h2>
+          <p class="muted">Your profile is saved locally in Chrome. Here is how to autofill applications in 3 simple steps:</p>
+        </div>
+
+        <div class="howto-grid">
+          <div class="howto-card">
+            <div class="howto-num">1</div>
+            <h3>Open any job application</h3>
+            <p>Visit any supported ATS page (Greenhouse, Ashby, Lever, Workday, iCIMS, SmartRecruiters, Workable, Rippling, etc.) or any company career site.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-num">2</div>
+            <h3>Click ⚡ Fill Form (or press Alt+Shift+F)</h3>
+            <p>Use the floating bottom-right pill or toolbar icon. Fields auto-fill in under a second across all frames. Any unanswered required fields highlight in amber.</p>
+          </div>
+          <div class="howto-card">
+            <div class="howto-num">3</div>
+            <h3>Answer new questions once — auto-saved!</h3>
+            <p>Whenever you type an answer to a new question, the extension automatically saves it in Chrome storage so it fills itself next time. Review, upload your resume, and click Submit.</p>
+          </div>
+        </div>
+
+        <div class="info-box">
+          <strong>Does <code>personal.md</code> update automatically when I answer new questions?</strong>
+          <p>
+            Chrome extensions cannot silently overwrite files on your hard drive without a local companion app. Instead, every manual answer you enter is <strong>immediately saved in Chrome's local storage</strong> (so it auto-fills on your very next application!). You can view/edit all learned answers in the <strong>🧠 Learned Answers</strong> tab above and click <strong>⬇ Export personal.md</strong> anytime to save an updated copy to disk — or run the optional local <code>ResumeTailorBridge</code> from GitHub to sync straight to <code>personal.md</code> on disk automatically.
+          </p>
+        </div>
+
+        <div class="step-footer">
+          <button id="btn-step3-edit" class="btn btn-ghost">← Edit Profile</button>
+          <div class="btn-group">
+            <button id="btn-step3-export" class="btn btn-secondary">⬇ Export personal.md</button>
+            <button id="btn-step3-answers" class="btn btn-primary">View Learned Answers</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- VIEW 2: LEARNED & SAVED ANSWERS MANAGER -->
+    <main id="view-answers" class="card hidden">
+      <div class="step-header">
+        <div>
+          <h2>Saved &amp; Learned Answers</h2>
+          <p class="muted">As you answer new job questions manually, they appear here automatically and are reused on future applications. Edit or add custom Q&amp;As anytime.</p>
+        </div>
+        <div class="btn-group">
+          <button id="btn-ans-export" class="btn btn-secondary">⬇ Export personal.md</button>
+          <button id="btn-ans-clear" class="btn btn-danger-ghost">Clear Learned</button>
+        </div>
+      </div>
+
+      <div class="add-qa-bar">
+        <input type="text" id="new-q" placeholder="Question (e.g. How many years of TypeScript experience do you have?)" />
+        <input type="text" id="new-a" placeholder="Answer (e.g. 8)" />
+        <button id="btn-add-qa" class="btn btn-primary">+ Add Answer</button>
+      </div>
+      <div id="qa-status" class="status-msg"></div>
+
+      <div id="learned-list" class="qa-list"></div>
+    </main>
+
+    <!-- VIEW 3: personal.md FORMAT GUIDE -->
+    <main id="view-md" class="card hidden">
+      <div class="step-header">
+        <div>
+          <h2>Using a <code>personal.md</code> File (Optional Power-User Format)</h2>
+          <p class="muted">Prefer editing a plain-text file instead of the wizard? Write simple <code>- Question: Answer</code> lines in Markdown and import it into the extension.</p>
+        </div>
+        <div class="btn-group">
+          <button id="btn-dl-template" class="btn btn-secondary">⬇ Download Template</button>
+          <label class="btn btn-primary file-btn">
+            📂 Import personal.md
+            <input type="file" id="guide-import-md" accept=".md,.txt" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div class="guide-steps">
+        <ol>
+          <li>Click <strong>⬇ Download Template</strong> (or <strong>Export personal.md</strong> after using the wizard).</li>
+          <li>Open <code>personal.md</code> in Notepad, VS Code, or any text editor and update each <code>- Key: Value</code> line with your own info.</li>
+          <li>Add any recurring application questions under <code>## Learned Answers</code> using <code>- Exact question?: Your answer</code>.</li>
+          <li>Click <strong>📂 Import personal.md</strong> here (or in the extension popup) to load it immediately — no extension reload required.</li>
+        </ol>
+      </div>
+
+      <pre class="code-sample" id="md-template-preview"></pre>
+      <div id="guide-status" class="status-msg"></div>
+    </main>
+  </div>
+
+  <script src="matcher.js"></script>
+  <script src="welcome.js"></script>
+</body>
+</html>

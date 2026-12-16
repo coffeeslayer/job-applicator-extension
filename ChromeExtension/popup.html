@@ -16,6 +16,15 @@
       <span class="kbd" title="Keyboard shortcut">Alt+Shift+F</span>
     </header>
 
+    <section id="setup-banner" class="card setup-banner hidden">
+      <div class="setup-title">👋 Welcome! Set up your profile first (1 min)</div>
+      <p class="hint">Add your name, email, and preferences in the guided wizard — or import a <code>personal.md</code> file — before filling applications.</p>
+      <div class="profile-actions">
+        <button id="btn-open-wizard" class="btn-small file-btn">🚀 Start Setup Wizard</button>
+        <button id="btn-open-md-guide" class="btn-small btn-ghost">📄 personal.md Guide</button>
+      </div>
+    </section>
+
     <section class="actions">
       <button id="btn-fill" class="btn btn-primary">
         ⚡ Fill Form (All Frames)
@@ -151,9 +160,11 @@
         Edit your details right here or import/export a <code>personal.md</code> file. All profile data stays locally in Chrome storage.
       </p>
       <div class="profile-actions">
-        <button id="btn-toggle-editor" class="btn-small">✏️ Edit Profile</button>
-        <label class="btn-small file-btn">
-          Import personal.md
+        <button id="btn-profile-wizard" class="btn-small file-btn">🚀 Setup Wizard</button>
+        <button id="btn-view-learned" class="btn-small">🧠 Learned Answers</button>
+        <button id="btn-toggle-editor" class="btn-small btn-ghost">✏️ Quick Edit</button>
+        <label class="btn-small btn-ghost file-btn-plain">
+          Import .md
           <input type="file" id="file-import-md" accept=".md,.txt" hidden />
         </label>
         <button id="btn-export-md" class="btn-small btn-ghost" title="Download your saved profile and learned answers as personal.md">Export</button>
